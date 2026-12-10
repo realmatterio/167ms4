@@ -1,0 +1,82 @@
+set_pin_assignment	{ io[0] }	{ LOCATION = P27; }
+set_pin_assignment	{ io[10] }	{ LOCATION = P51; }
+set_pin_assignment	{ io[11] }	{ LOCATION = P53; }
+set_pin_assignment	{ io[12] }	{ LOCATION = P57; }
+set_pin_assignment	{ io[13] }	{ LOCATION = P59; }
+set_pin_assignment	{ io[14] }	{ LOCATION = P61; }
+set_pin_assignment	{ io[15] }	{ LOCATION = P63; }
+set_pin_assignment	{ io[16] }	{ LOCATION = P65; }
+set_pin_assignment	{ io[17] }	{ LOCATION = P67; }
+set_pin_assignment	{ io[18] }	{ LOCATION = P69; }
+set_pin_assignment	{ io[19] }	{ LOCATION = P68; }
+set_pin_assignment	{ io[1] }	{ LOCATION = P29; }
+set_pin_assignment	{ io[20] }	{ LOCATION = P66; }
+set_pin_assignment	{ io[21] }	{ LOCATION = P64; }
+set_pin_assignment	{ io[22] }	{ LOCATION = P62; }
+set_pin_assignment	{ io[23] }	{ LOCATION = P60; }
+set_pin_assignment	{ io[24] }	{ LOCATION = P58; }
+set_pin_assignment	{ io[25] }	{ LOCATION = P54; }
+set_pin_assignment	{ io[26] }	{ LOCATION = P52; }
+set_pin_assignment	{ io[27] }	{ LOCATION = P49; }
+set_pin_assignment	{ io[28] }	{ LOCATION = P47; }
+set_pin_assignment	{ io[29] }	{ LOCATION = P43; }
+set_pin_assignment	{ io[2] }	{ LOCATION = P31; }
+set_pin_assignment	{ io[30] }	{ LOCATION = P41; }
+set_pin_assignment	{ io[31] }	{ LOCATION = P39; }
+set_pin_assignment	{ io[32] }	{ LOCATION = P37; }
+set_pin_assignment	{ io[33] }	{ LOCATION = P35; }
+set_pin_assignment	{ io[34] }	{ LOCATION = P32; }
+set_pin_assignment	{ io[35] }	{ LOCATION = P30; }
+set_pin_assignment	{ io[36] }	{ LOCATION = P28; }
+set_pin_assignment	{ io[37] }	{ LOCATION = P24; }
+set_pin_assignment	{ io[38] }	{ LOCATION = P20; }
+set_pin_assignment	{ io[39] }	{ LOCATION = P18; }
+set_pin_assignment	{ io[3] }	{ LOCATION = P34; }
+set_pin_assignment	{ io[40] }	{ LOCATION = P16; }
+set_pin_assignment	{ io[41] }	{ LOCATION = P14; }
+set_pin_assignment	{ io[42] }	{ LOCATION = P12; }
+set_pin_assignment	{ io[43] }	{ LOCATION = P9; }
+set_pin_assignment	{ io[44] }	{ LOCATION = P7; }
+set_pin_assignment	{ io[45] }	{ LOCATION = P3; }
+set_pin_assignment	{ io[46] }	{ LOCATION = P1; }
+set_pin_assignment	{ io[47] }	{ LOCATION = P98; }
+set_pin_assignment	{ io[48] }	{ LOCATION = P96; }
+set_pin_assignment	{ io[49] }	{ LOCATION = P88; }
+set_pin_assignment	{ io[4] }	{ LOCATION = P36; }
+set_pin_assignment	{ io[50] }	{ LOCATION = P86; }
+set_pin_assignment	{ io[51] }	{ LOCATION = P84; }
+set_pin_assignment	{ io[52] }	{ LOCATION = P78; }
+set_pin_assignment	{ io[53] }	{ LOCATION = P74; }
+set_pin_assignment	{ io[54] }	{ LOCATION = P70; }
+set_pin_assignment	{ io[55] }	{ LOCATION = P71; }
+set_pin_assignment	{ io[56] }	{ LOCATION = P75; }
+set_pin_assignment	{ io[57] }	{ LOCATION = P83; }
+set_pin_assignment	{ io[58] }	{ LOCATION = P85; }
+set_pin_assignment	{ io[59] }	{ LOCATION = P87; }
+set_pin_assignment	{ io[5] }	{ LOCATION = P38; }
+set_pin_assignment	{ io[60] }	{ LOCATION = P89; }
+set_pin_assignment	{ io[61] }	{ LOCATION = P97; }
+set_pin_assignment	{ io[62] }	{ LOCATION = P99; }
+set_pin_assignment	{ io[63] }	{ LOCATION = P2; }
+set_pin_assignment	{ io[64] }	{ LOCATION = P4; }
+set_pin_assignment	{ io[65] }	{ LOCATION = P8; }
+set_pin_assignment	{ io[66] }	{ LOCATION = P10; }
+set_pin_assignment	{ io[67] }	{ LOCATION = P13; }
+set_pin_assignment	{ io[68] }	{ LOCATION = P15; }
+set_pin_assignment	{ io[69] }	{ LOCATION = P17; }
+set_pin_assignment	{ io[6] }	{ LOCATION = P40; }
+set_pin_assignment	{ io[70] }	{ LOCATION = P19; }
+set_pin_assignment	{ io[71] }	{ LOCATION = P21; }
+set_pin_assignment	{ io[72] }	{ LOCATION = P25; }
+set_pin_assignment	{ io[7] }	{ LOCATION = P42; }
+set_pin_assignment	{ io[8] }	{ LOCATION = P45; }
+set_pin_assignment	{ io[9] }	{ LOCATION = P48; }
+
+set_pin_assignment	{ led[0] }	{ LOCATION = P76; IOSTANDARD = LVCMOS33; }
+set_pin_assignment	{ led[1] }	{ LOCATION = P77; IOSTANDARD = LVCMOS33; }
+set_pin_assignment	{ led[2] }	{ LOCATION = P81; IOSTANDARD = LVCMOS33; }
+set_pin_assignment	{ led[3] }	{ LOCATION = P82; IOSTANDARD = LVCMOS33; }
+
+
+
+

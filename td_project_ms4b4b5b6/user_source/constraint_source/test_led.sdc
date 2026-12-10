@@ -1,0 +1,1 @@
+create_clock -name sys_clk -period 30 -waveform {0 15} [get_nets {sys_clk}]

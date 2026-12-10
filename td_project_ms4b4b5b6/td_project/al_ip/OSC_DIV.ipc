@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EF2_PHY_OSCDIVConfig>
+    <GeneralConfig>
+        <Type>EF2_PHY_OSCDIV</Type>
+        <Device>EF2L25XG42B</Device>
+        <create_VHDL>false</create_VHDL>
+        <inst>OSC_DIV</inst>
+    </GeneralConfig>
+</EF2_PHY_OSCDIVConfig>

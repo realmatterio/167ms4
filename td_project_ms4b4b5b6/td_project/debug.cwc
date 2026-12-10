@@ -1,0 +1,101 @@
+<chipwatcher project_name="led_test" bit_file="led_test.bit" bid_file="led_test_inst.bid" chip_name="EF2L25XG42B">
+	<instance name="auto_chipwatcher_0" id="0" enabled="yes">
+		<clock clk_name="sys_clk" polarity="posedge"/>
+		<config bram_name="auto_chipwatcher_0_logicbram" sample_depth="64"/>
+		<signal_vec>
+			<trigger_nets>
+				<net name="io[0]"/>
+				<net name="io[10]"/>
+				<net name="io[11]"/>
+				<net name="io[12]"/>
+				<net name="io[13]"/>
+				<net name="io[14]"/>
+				<net name="io[15]"/>
+				<net name="io[16]"/>
+				<net name="io[17]"/>
+				<net name="io[18]"/>
+				<net name="io[19]"/>
+				<net name="io[1]"/>
+				<net name="io[20]"/>
+				<net name="io[21]"/>
+				<net name="io[22]"/>
+				<net name="io[23]"/>
+				<net name="io[24]"/>
+				<net name="io[2]"/>
+				<net name="io[3]"/>
+				<net name="io[4]"/>
+				<net name="io[5]"/>
+				<net name="io[6]"/>
+				<net name="io[7]"/>
+				<net name="io[8]"/>
+				<net name="io[9]"/>
+			</trigger_nets>
+			<data_nets>
+				<net name="io[0]"/>
+				<net name="io[10]"/>
+				<net name="io[11]"/>
+				<net name="io[12]"/>
+				<net name="io[13]"/>
+				<net name="io[14]"/>
+				<net name="io[15]"/>
+				<net name="io[16]"/>
+				<net name="io[17]"/>
+				<net name="io[18]"/>
+				<net name="io[19]"/>
+				<net name="io[1]"/>
+				<net name="io[20]"/>
+				<net name="io[21]"/>
+				<net name="io[22]"/>
+				<net name="io[23]"/>
+				<net name="io[24]"/>
+				<net name="io[2]"/>
+				<net name="io[3]"/>
+				<net name="io[4]"/>
+				<net name="io[5]"/>
+				<net name="io[6]"/>
+				<net name="io[7]"/>
+				<net name="io[8]"/>
+				<net name="io[9]"/>
+			</data_nets>
+			<watcher_nodes>
+				<bus name="io" radix="hex" state="collapse" op="dont_care">
+					<net name="io[24]"/>
+					<net name="io[23]"/>
+					<net name="io[22]"/>
+					<net name="io[21]"/>
+					<net name="io[20]"/>
+					<net name="io[19]"/>
+					<net name="io[18]"/>
+					<net name="io[17]"/>
+					<net name="io[16]"/>
+					<net name="io[15]"/>
+					<net name="io[14]"/>
+					<net name="io[13]"/>
+					<net name="io[12]"/>
+					<net name="io[11]"/>
+					<net name="io[10]"/>
+					<net name="io[9]"/>
+					<net name="io[8]"/>
+					<net name="io[7]"/>
+					<net name="io[6]"/>
+					<net name="io[5]"/>
+					<net name="io[4]"/>
+					<net name="io[3]"/>
+					<net name="io[2]"/>
+					<net name="io[1]"/>
+					<net name="io[0]"/>
+				</bus>
+			</watcher_nodes>
+		</signal_vec>
+		<trigger name="auto_chipwatcher_0_trigger" position="pre">
+			<condition level="1" enabled="yes" type="basic_and">
+				io[0] == low && io[10] == low && io[11] == low && io[12] == low && io[13] == low && io[14] == low && io[15] == low && io[16] == low && io[17] == low && io[18] == low && io[19] == low && io[1] == low && io[20] == low && io[21] == low && io[22] == low && io[23] == low && io[24] == low && io[2] == low && io[3] == low && io[4] == low && io[5] == low && io[6] == low && io[7] == low && io[8] == low && io[9] == low
+			</condition>
+			<log>
+				<data name="log: 2023/ 4/12 14:49:51" trigger_en="yes" trigger_pos="22" sample_num="64">
+					0101010101010101010101010101010101010101010101010101010101010101000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100110011001100110011001100110011001100110011001100110011001100111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111000011110000111100001111000011110000111100001111000011110000000011111111000000001111111100000000111111110000000011111111111111111111111100000000000000001111111111111111000000000000000011111111111111110000000000000000000000000000000011111111111111110000000000000000111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+				</data>
+			</log>
+		</trigger>
+	</instance>
+</chipwatcher>

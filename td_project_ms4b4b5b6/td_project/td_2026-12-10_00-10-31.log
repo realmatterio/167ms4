@@ -1,0 +1,128 @@
+============================================================
+   Tang Dynasty, V4.6.96021
+   Copyright (c) 2012-2024 Anlogic
+   Executable = C:/Anlogic/TD_4.6.8_CPLD_Release_96.021/bin/td.exe
+   Built at =   14:41:38 Jan  6 2024
+   Run by =     hipopo
+   Run Date =   Thu Dec 10 00:10:31 2026
+
+   Run on =     HIPPOSURFACE
+============================================================
+RUN-1002 : start command "open_project led_test.al"
+HDL-1007 : analyze verilog file ../user_source/hdl_source/design_top_wrapper.v
+HDL-1007 : analyze verilog file ../user_source/hdl_source/gf2_matvec.v
+HDL-1007 : analyze verilog file ../user_source/hdl_source/lfsr_ref.v
+HDL-1007 : analyze verilog file ../user_source/hdl_source/dmrsg_core.v
+HDL-1007 : analyze verilog file al_ip/OSC_DIV.v
+HDL-1007 : analyze verilog file al_ip/osc.v
+RUN-1002 : start command "import_device ef2_1.db -package EF2L15LG100B"
+ARC-1001 : Device Initialization.
+ARC-1001 : -----------------------------------------------------
+ARC-1001 :       OPTION       |        IO         |   SETTING   
+ARC-1001 : -----------------------------------------------------
+ARC-1001 :        done        |        P76        |    gpio    
+ARC-1001 :        initn       |        P77        |    gpio    
+ARC-1001 :       jtagen       |        P82        |    gpio    
+ARC-1001 :      programn      |        P81        |    gpio    
+ARC-1001 :   tdi/tms/tck/tdo  |  P94/P90/P91/P95  |  dedicated  
+ARC-1001 : -----------------------------------------------------
+ARC-1004 : Device setting, marked 4 dedicate IOs in total.
+HDL-1007 : analyze verilog file ../user_source/hdl_source/design_top_wrapper.v
+HDL-1007 : analyze verilog file ../user_source/hdl_source/gf2_matvec.v
+HDL-1007 : analyze verilog file ../user_source/hdl_source/lfsr_ref.v
+HDL-1007 : analyze verilog file ../user_source/hdl_source/dmrsg_core.v
+HDL-1007 : analyze verilog file al_ip/OSC_DIV.v
+HDL-1007 : analyze verilog file al_ip/osc.v
+RUN-1002 : start command "elaborate -top design_top_wrapper"
+HDL-1007 : elaborate module design_top_wrapper in ../user_source/hdl_source/design_top_wrapper.v(22)
+HDL-1007 : elaborate module OSC_DIV in al_ip/OSC_DIV.v(14)
+HDL-1007 : elaborate module EF2_PHY_OSCDIV in C:/Anlogic/TD_4.6.8_CPLD_Release_96.021/arch/ef2_macro.v(764)
+HDL-1007 : elaborate module EF2_LOGIC_BUFG in C:/Anlogic/TD_4.6.8_CPLD_Release_96.021/arch/ef2_macro.v(81)
+HDL-1007 : elaborate module dmrsg_core in ../user_source/hdl_source/dmrsg_core.v(3)
+HDL-1007 : elaborate module gf2_matvec in ../user_source/hdl_source/gf2_matvec.v(3)
+HDL-1007 : elaborate module lfsr_ref in ../user_source/hdl_source/lfsr_ref.v(3)
+HDL-1200 : Current top model is design_top_wrapper
+HDL-1100 : Inferred 0 RAMs.
+RUN-1002 : start command "read_adc ../user_source/constraint_source/test_led.adc"
+RUN-1002 : start command "set_pin_assignment  io[0]   LOCATION = P27; "
+RUN-1002 : start command "set_pin_assignment  io[10]   LOCATION = P51; "
+RUN-1002 : start command "set_pin_assignment  io[11]   LOCATION = P53; "
+RUN-1002 : start command "set_pin_assignment  io[12]   LOCATION = P57; "
+RUN-1002 : start command "set_pin_assignment  io[13]   LOCATION = P59; "
+RUN-1002 : start command "set_pin_assignment  io[14]   LOCATION = P61; "
+RUN-1002 : start command "set_pin_assignment  io[15]   LOCATION = P63; "
+RUN-1002 : start command "set_pin_assignment  io[16]   LOCATION = P65; "
+RUN-1002 : start command "set_pin_assignment  io[17]   LOCATION = P67; "
+RUN-1002 : start command "set_pin_assignment  io[18]   LOCATION = P69; "
+RUN-1002 : start command "set_pin_assignment  io[19]   LOCATION = P68; "
+RUN-1002 : start command "set_pin_assignment  io[1]   LOCATION = P29; "
+RUN-1002 : start command "set_pin_assignment  io[20]   LOCATION = P66; "
+RUN-1002 : start command "set_pin_assignment  io[21]   LOCATION = P64; "
+RUN-1002 : start command "set_pin_assignment  io[22]   LOCATION = P62; "
+RUN-1002 : start command "set_pin_assignment  io[23]   LOCATION = P60; "
+RUN-1002 : start command "set_pin_assignment  io[24]   LOCATION = P58; "
+RUN-1002 : start command "set_pin_assignment  io[25]   LOCATION = P54; "
+RUN-1002 : start command "set_pin_assignment  io[26]   LOCATION = P52; "
+RUN-1002 : start command "set_pin_assignment  io[27]   LOCATION = P49; "
+RUN-1002 : start command "set_pin_assignment  io[28]   LOCATION = P47; "
+RUN-1002 : start command "set_pin_assignment  io[29]   LOCATION = P43; "
+RUN-1002 : start command "set_pin_assignment  io[2]   LOCATION = P31; "
+RUN-1002 : start command "set_pin_assignment  io[30]   LOCATION = P41; "
+RUN-1002 : start command "set_pin_assignment  io[31]   LOCATION = P39; "
+RUN-1002 : start command "set_pin_assignment  io[32]   LOCATION = P37; "
+RUN-1002 : start command "set_pin_assignment  io[33]   LOCATION = P35; "
+RUN-1002 : start command "set_pin_assignment  io[34]   LOCATION = P32; "
+RUN-1002 : start command "set_pin_assignment  io[35]   LOCATION = P30; "
+RUN-1002 : start command "set_pin_assignment  io[36]   LOCATION = P28; "
+RUN-1002 : start command "set_pin_assignment  io[37]   LOCATION = P24; "
+RUN-1002 : start command "set_pin_assignment  io[38]   LOCATION = P20; "
+RUN-1002 : start command "set_pin_assignment  io[39]   LOCATION = P18; "
+RUN-1002 : start command "set_pin_assignment  io[3]   LOCATION = P34; "
+RUN-1002 : start command "set_pin_assignment  io[40]   LOCATION = P16; "
+RUN-1002 : start command "set_pin_assignment  io[41]   LOCATION = P14; "
+RUN-1002 : start command "set_pin_assignment  io[42]   LOCATION = P12; "
+RUN-1002 : start command "set_pin_assignment  io[43]   LOCATION = P9; "
+RUN-1002 : start command "set_pin_assignment  io[44]   LOCATION = P7; "
+RUN-1002 : start command "set_pin_assignment  io[45]   LOCATION = P3; "
+RUN-1002 : start command "set_pin_assignment  io[46]   LOCATION = P1; "
+RUN-1002 : start command "set_pin_assignment  io[47]   LOCATION = P98; "
+RUN-1002 : start command "set_pin_assignment  io[48]   LOCATION = P96; "
+RUN-1002 : start command "set_pin_assignment  io[49]   LOCATION = P88; "
+RUN-1002 : start command "set_pin_assignment  io[4]   LOCATION = P36; "
+RUN-1002 : start command "set_pin_assignment  io[50]   LOCATION = P86; "
+RUN-1002 : start command "set_pin_assignment  io[51]   LOCATION = P84; "
+RUN-1002 : start command "set_pin_assignment  io[52]   LOCATION = P78; "
+RUN-1002 : start command "set_pin_assignment  io[53]   LOCATION = P74; "
+RUN-1002 : start command "set_pin_assignment  io[54]   LOCATION = P70; "
+RUN-1002 : start command "set_pin_assignment  io[55]   LOCATION = P71; "
+RUN-1002 : start command "set_pin_assignment  io[56]   LOCATION = P75; "
+RUN-1002 : start command "set_pin_assignment  io[57]   LOCATION = P83; "
+RUN-1002 : start command "set_pin_assignment  io[58]   LOCATION = P85; "
+RUN-1002 : start command "set_pin_assignment  io[59]   LOCATION = P87; "
+RUN-1002 : start command "set_pin_assignment  io[5]   LOCATION = P38; "
+RUN-1002 : start command "set_pin_assignment  io[60]   LOCATION = P89; "
+RUN-1002 : start command "set_pin_assignment  io[61]   LOCATION = P97; "
+RUN-1002 : start command "set_pin_assignment  io[62]   LOCATION = P99; "
+RUN-1002 : start command "set_pin_assignment  io[63]   LOCATION = P2; "
+RUN-1002 : start command "set_pin_assignment  io[64]   LOCATION = P4; "
+RUN-1002 : start command "set_pin_assignment  io[65]   LOCATION = P8; "
+RUN-1002 : start command "set_pin_assignment  io[66]   LOCATION = P10; "
+RUN-1002 : start command "set_pin_assignment  io[67]   LOCATION = P13; "
+RUN-1002 : start command "set_pin_assignment  io[68]   LOCATION = P15; "
+RUN-1002 : start command "set_pin_assignment  io[69]   LOCATION = P17; "
+RUN-1002 : start command "set_pin_assignment  io[6]   LOCATION = P40; "
+RUN-1002 : start command "set_pin_assignment  io[70]   LOCATION = P19; "
+RUN-1002 : start command "set_pin_assignment  io[71]   LOCATION = P21; "
+RUN-1002 : start command "set_pin_assignment  io[72]   LOCATION = P25; "
+RUN-1002 : start command "set_pin_assignment  io[7]   LOCATION = P42; "
+RUN-1002 : start command "set_pin_assignment  io[8]   LOCATION = P45; "
+RUN-1002 : start command "set_pin_assignment  io[9]   LOCATION = P48; "
+RUN-1002 : start command "set_pin_assignment  led[0]   LOCATION = P76; IOSTANDARD = LVCMOS33; "
+RUN-1002 : start command "set_pin_assignment  led[1]   LOCATION = P77; IOSTANDARD = LVCMOS33; "
+RUN-1002 : start command "set_pin_assignment  led[2]   LOCATION = P81; IOSTANDARD = LVCMOS33; "
+RUN-1002 : start command "set_pin_assignment  led[3]   LOCATION = P82; IOSTANDARD = LVCMOS33; "
+RUN-1001 : Starting of IO vref setups legality check.
+RUN-1001 : Starting of IO vref setups legality check.
+RUN-1002 : start command "optimize_rtl"
+RUN-1001 : Open license file C:/Anlogic/TD_4.6.8_CPLD_Release_96.021/license/Anlogic.lic
+RUN-8418 ERROR: License expired!

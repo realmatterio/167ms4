@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EF2_PHY_OSCConfig>
+    <GeneralConfig>
+        <Type>EF2_PHY_OSC</Type>
+        <Device>EF2L25XG42B</Device>
+        <create_VHDL>false</create_VHDL>
+        <inst>osc_ef2</inst>
+    </GeneralConfig>
+    <StandbyOption>
+        <STANDBY>DISABLE</STANDBY>
+    </StandbyOption>
+</EF2_PHY_OSCConfig>
