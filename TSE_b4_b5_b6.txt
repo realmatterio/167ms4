@@ -1,0 +1,122 @@
+SUBJECT B4 - Generate the FPGA-processor verification plan
+
+This report outlines a verification plan for the initial 16-bit GF(2) state-update design targeting the Anlogic EF2L15LG100B FPGA. The plan addresses the comparison of the matrix-based implementation with a Fibonacci linear-feedback shift register (LFSR) reference and a software recurrence model. It also identifies the evidence needed before the implementation can be tested on the FPGA board.
+
+TECHNICAL DETAILS
+
+Reporting period: 01/06/2026 to 30/11/2026.
+
+The items under test are the gf2_matvec.v combinational state-update module, the lfsr_ref.v sequential reference module, the dmrsg_core.v module containing the two paths and status outputs, and the tb_dmrsg_core.sv self-checking testbench. The selected convention shifts the 16-bit state to the right and places the XOR of bits 0, 4, 13 and 15 into bit 15. For the seed 0xACE1, the expected state after the first advance is 0xD670.
+
+The verification plan begins with a static review of module connectivity, reset polarity, signal widths, feedback taps, inferred latches and tool warnings. Directed simulation covers reset, seed loading and holding, state advancement, comparison of both RTL paths with the software model, and the match and nonzero-validity indications. The plan calls for comparison of 64 successive advances and a separate check through the expected 65,535-step period.
+
+The period check requires that the nonzero seed return after exactly 65,535 advances without an earlier return, a zero state or a mismatch. Additional planned edge cases include reset during activity, reloading another nonzero seed and loading a zero seed. The zero seed is expected to remain locked at zero and produce a low rng_valid indication.
+
+Synthesis and timing verification require review of the target device, resource reports, warnings, pin assignments and constraints against the actual oscillator. The board smoke test is intended to compare captured state and status signals with the software sequence after an approved image has been programmed. Clock frequency and supply current are to be measured with identified instruments and documented settings.
+
+The match_flag signal in the starter design is a combinational equality indication. It should remain asserted while the two states agree; it is not a pulse that occurs once per sequence period. The two paths implement the same recurrence, so agreement alone does not demonstrate fault independence or prove cryptographic security.
+
+If a mismatch occurs, testing should stop and the first failing cycle, neighboring states, test seed, source revision and tool versions should be preserved. Eventual acceptance evidence should include simulation transcripts and waveforms, synthesis and timing reports, the bitstream hash and board revision, annotated logic-analyzer captures, and clock and current readings with instrument details and conditions.
+
+The MS4 core testbench passed a 65,535-step HDL simulation, and the integrated top-level testbench passed startup, 256 state advances, GPIO, LED and mismatch checks using behavioral clock stubs. The supplied Milestone 3 project included a behavioral testbench scaffold. Physical oscillator, FPGA power-up and board measurements should be verified separately on hardware.
+
+RESULT
+
+A verification plan and starter testbenches are available. HDL simulation has exercised the core and integrated top-level wrapper. This plan verifies the initial state-update implementation. PQC authentication correctness and security require separate algorithm-specific known-answer tests and a security review once the intended PQC algorithm and its interface are defined.
+
+---
+
+SUBJECT B5 - Generate the FPGA-processor test and measurement platform
+
+This report describes a proposed FPGA test and measurement platform for the initial MS4 state-update prototype. The platform is intended to compare implementation outputs with expected software results and support traceable clock and power measurements.
+
+TECHNICAL DETAILS
+
+The proposed bench uses an engineering computer running Anlogic TD, an HDL simulator and Python reference or checking scripts. The computer would compile and simulate the design, build the FPGA image and program an EF2L15LG100B board. A logic analyzer or oscilloscope would capture clock, selected state bits and status signals. A USB power meter or current-limited supply with an ammeter would support voltage and current measurements. An optional USB-UART adapter could later provide a command and telemetry connection.
+
+The equipment record should identify tool versions, the source and project revision, build logs, board revision or serial identifier, supply source and programmed image hash. For each capture, it should include the analyzer model, sample rate, threshold, probe points and channel mapping. Power measurements should identify the meter and range, input voltage, current, cable, board activity and test conditions. If UART is used, its logic voltage, baud rate, framing and pin mapping must also be recorded.
+
+The proposed test flow begins with a software reference and known-answer vectors, followed by self-checking RTL simulation. A failed check must be preserved and investigated before programming. After simulation, the design should be synthesized and its timing, resource and constraint reports reviewed. An approved image can then be programmed, and captured clock, state and status signals compared with the model before supply current is measured.
+
+The actual board schematic and Anlogic ADC pin-constraint file must be reconciled before probes or external equipment are connected. If the analyzer cannot capture the full 16-bit state at once, subsets may be recorded in separate runs while retaining common clock and status channels. Each capture should be associated with the seed, expected state list, board revision, bitstream hash and tool settings. The clock should be measured rather than inferred from an LED blink, and current should be recorded separately for idle or reset and active operation under comparable conditions.
+
+The Anlogic key-filter, UART, embedded RAM and DSP examples were reviewed as possible building blocks. The key-filter example may assist operator control; UART could provide telemetry; ERAM could support future vector or trace storage; and the DSP example illustrates a signed multiplier. These are independent examples, not an already integrated test platform. Their clock, pin, IP, voltage and functional assumptions must be checked before reuse. Signed DSP multiplication alone is not a complete PQC arithmetic implementation.
+
+Electrical precautions include verifying supply voltage and polarity, using a current-limited supply, connecting analyzer ground to board ground and keeping I/O signals within the relevant bank voltage. A UART adapter should be connected only after its logic levels and RX/TX directions are verified. Raw traces and instrument settings should be saved before derived summaries are prepared.
+
+The Python recurrence model generated a visual state trace and a CSV containing 65,536 rows, including the initial state. The model found the first advanced state to be 0xD670 and returned to the seed after 65,535 advances. These are software-model results, not logic-analyzer captures or electrical measurements. The match_model field reflects the use of the same recurrence for both modeled paths; RTL simulation results are assessed separately.
+
+RESULT
+
+A test and measurement platform description, model-results figure and software trace are available. Acceptance requires reviewed electrical connections and constraints, a successfully built and approved image, suitable instruments and traceable captures and measurements.
+
+---
+
+SUBJECT B6 - Code and program the FPGA-processor
+
+This report describes the starter FPGA code, its integration into an FPGA project, and the validation and programming workflow.
+
+TECHNICAL DETAILS
+
+The starter Verilog comprises gf2_matvec.v for the selected 16-bit GF(2) state update, lfsr_ref.v for the sequential LFSR reference, and dmrsg_core.v for state storage, seed and reset handling, comparison and validity indication. The tb_dmrsg_core.sv testbench compares the RTL states against a software next-state function. The Python files check_lfsr_sequence.py and generate_simulated_results.py provide a separate recurrence check and generate labeled model illustrations and trace data.
+
+The design_top_wrapper uses an oscillator and global-clock structure and instantiates the MS4 core. Its initialized boot counter holds the seed-load signal high for the first four clock edges, loading 0xACE1 before normal advancement. The supplied Milestone 3 project and bitstream remain unchanged.
+
+The adapted wrapper assigns the matrix state to io[15:0], the reference state to io[31:16], the match indication to io[32], the nonzero-validity indication to io[33], and a step counter to io[49:34]. The remaining io[72:50] outputs are driven low. LED outputs are assigned to validity, state bits 7 and 15, and match. Their actual polarity and physical connections must be checked; signals changing at clock rate may not appear as visible blinks.
+
+The core testbench passed 65,535 advances with no divergence or zero state and returned to the initial seed in Icarus Verilog WebAssembly. A top-level testbench passed checks of startup, 256 state advances, GPIO and LED mapping, and forced mismatch and recovery. The top-level simulation uses behavioral clock and buffer stubs; it does not verify the actual device oscillator, physical FPGA initialization or electrical behavior.
+
+The project includes pin assignments and a 30 ns clock constraint. The constraint is not a measurement of oscillator frequency. Before programming, the oscillator, initialization and reset assumptions, clock constraint, FPGA bank voltages, I/O standards, configuration-related pins, LED polarity and all physical connections must be reviewed against the board documentation. Reserved outputs are actively driven low and must not be connected to externally driven signals without design review.
+
+The project should be rebuilt through synthesis, place-and-route and timing analysis, with warnings and reports retained. A successfully built and approved image should be programmed only after the electrical review. The board smoke test and measurements described under B5 should then be performed, with the source revision, bitstream hash, capture files, instrument settings and deviations archived.
+
+The generated state-update circuit is a deterministic functional prototype. It is not a cryptographically secure random-number generator and does not implement PQC public-key authentication. The software-model image is illustrative and must not be represented as an HDL waveform or hardware measurement.
+
+RESULT
+
+The MS4 RTL has been integrated into an FPGA project and exercised in HDL simulation. A successful implementation build, board-constraint review and hardware verification are required for B6 acceptance.
+
+---
+
+TUTORIALS
+
+A proposed workshop for Subject B4 would build on the GF(2) companion-matrix and Fibonacci LFSR tutorials in Subjects B1 and B2. It would cover verification planning, seed and state checks, simulation test cases, and interpretation of the match and validity signals.
+
+A proposed hands-on session for Subject B5 would build on the ModelSim and logic-analyzer training described in Subject B3. It would cover the proposed FPGA test bench, review of pin assignments, comparison of captured states with software-model results, and recording of clock and current measurements.
+
+A proposed session for Subject B6 would build on the Verilog and Anlogic TD development work described in Subject B2. It would cover the FPGA project, running the MS4 testbenches, reviewing build and timing reports, and the checks required before programming the FPGA board.
+
+---
+
+## VI.	Financial Position
+
+Actual monthly salary of the research talent in employment contract: 
+HK$ 	 20,000.00      
+
+Employer's monthly contribution to the Mandatory Provident Fund (MPF): 
+HK$     1,000.00   
+
+an additional monthly living allowance of HK$10,000   
+No.
+
+Report period
+(DD/MM/YYYY - DD/MM/YYYY)
+Amount
+(HK$'000)
+
+01/06/2026
+30/11/2026
+	126
+Total:	126,000.00
+
+
+## VIII.	Payment Instructions
+Name of bank: DBS Bank (Hong Kong) Limited                                                        
+Name of bank account holder: REAL MATTER TECHNOLOGY LIMITED                                           
+Bank account no.
+(Bank code – Branch code – Account no.): 016 - 478 - 001951376                                           
+
+## X.	Confirmation by Research Talent
+Signature of Research Talent:
+Name of Research Talent: CHUN WAI TSE
+Tel No.: 852-98390938

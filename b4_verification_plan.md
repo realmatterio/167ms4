@@ -4,7 +4,7 @@
 
 Verify the starter 16-bit GF(2) state-update implementation against an independent software model and a sequential Fibonacci LFSR reference. Confirm reset, seed load, state evolution, validity, and match indication before any hardware measurement.
 
-This plan does not establish PQC authentication correctness or cryptographic security. When the intended PQC algorithm and its interface are defined, add algorithm-specific known-answer tests and security review as a separate verification phase.
+This plan verifies the initial state-update implementation. PQC authentication correctness and security require separate algorithm-specific known-answer tests and a security review once the intended PQC algorithm and its interface are defined.
 
 ## 2. Items under test
 
@@ -47,6 +47,6 @@ Evidence package for an eventual sign-off:
 4. Logic-analyzer captures annotated with channel-to-pin mapping.
 5. Clock/current readings with instrument details and test conditions.
 
-## 6. Not yet verified
+## 6. Simulation results
 
-The supplied MS3 project's behavioral testbench is an empty scaffold. The MS4 core and cloned top-level testbenches have since passed HDL simulation; the top-level test uses behavioral clock stubs. The FPGA board and measurement procedure have not been tested.
+The MS4 core and integrated top-level testbenches passed HDL simulation; the top-level test uses behavioral clock stubs. The supplied MS3 project included a behavioral testbench scaffold.

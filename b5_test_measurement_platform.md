@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     HOST["PC\nAnlogic TD + HDL simulator\nPython reference/check scripts"]
-    FPGA["EF2L15LG100B board\nDMRSG demo bitstream"]
+    FPGA["EF2L15LG100B board\nDMRSG prototype bitstream"]
     LA["Logic analyzer\nclock/status/state probes"]
     PSU["USB / current meter\nsupply and current record"]
     UART["Optional UART\ncommands / text telemetry"]
@@ -27,7 +27,7 @@ flowchart LR
 | USB power meter or bench supply + ammeter | Input voltage/current characterization | Meter model/range, voltage, current, cable, board activity |
 | Optional USB-UART adapter | Receive telemetry or send controlled commands | UART voltage level, baud, framing, pin mapping |
 
-The UART, key-filter, and ERAM demos are optional building blocks. Start with simulation and direct status/state pins; only add UART commands or RAM buffering after their clocking, vendor-IP, and pin assumptions have been checked. The UART demo is a useful reference, but this package does not copy or integrate its vendor implementation.
+The UART, key-filter, and ERAM examples are optional building blocks. Start with simulation and direct status/state pins; only add UART commands or RAM buffering after their clocking, vendor-IP, and pin assumptions have been checked. The UART example provides a reference for potential future integration; its vendor implementation remains separate from this package.
 
 ## 3. Test flow
 
@@ -55,14 +55,14 @@ Measure supply current; record setup and conditions
 
 ## 4. Probe strategy
 
-Use the existing board schematic and actual Anlogic `.adc` constraints to select pins; do not use pin numbers copied from prose tables without checking them. The 16-bit state is too wide for many low-channel-count analyzers at once. Recommended sequence:
+Use the existing board schematic and actual Anlogic `.adc` constraints to select pins; do not use pin numbers copied from prose tables without checking them. For analyzers with limited channel counts, capture the 16-bit state in subsets. Recommended sequence:
 
 1. Capture clock, `match_flag`, `rng_valid`, and a selected subset of `state[15:0]`.
 2. Repeat with other state-bit subsets, retaining a common clock and status channel.
 3. If an integrated UART telemetry path is later added, use it for full-word state logs, and retain at least one hardware status/clock probe for independent timing checks.
 4. Tie each capture to the exact seed, expected state list, board revision, bitstream hash, and tool settings.
 
-Measure the actual clock; do not infer frequency from an LED blink or assume an oscillator value from a demo. For current, record idle/reset and active-generator readings separately, with the same board, input voltage, and peripherals.
+Measure the actual clock; do not infer frequency from an LED blink or assume an oscillator value from an example. For current, record idle/reset and active-generator readings separately, with the same board, input voltage, and peripherals.
 
 ## 5. Data and safety controls
 

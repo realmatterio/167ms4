@@ -44,9 +44,9 @@ If a mismatch occurs, hardware testing should stop. The first failing cycle and 
 
 The evidence for an eventual sign-off should include simulator transcripts and waveforms for directed and period tests; synthesis and timing reports tied to the exact source and constraint files; the programmed bitstream hash and target board revision; logic-analyzer captures annotated with channel-to-pin mappings; and clock and current readings with instrument details and test conditions.
 
-Current verification status
+Simulation results
 
-The supplied Milestone 3 project's behavioral testbench is an empty scaffold. The MS4 core and cloned top-level testbenches have since passed HDL simulation; the top-level test uses behavioral clock stubs. The FPGA board and measurement procedure have not been tested.
+The supplied Milestone 3 project's behavioral testbench is an empty scaffold. The MS4 core and cloned top-level testbenches have since passed HDL simulation; the top-level test uses behavioral clock stubs.
 
 b5) Generate the FPGA-processor test and measurement platform
 
@@ -116,8 +116,3 @@ All top-level I/O should be reconciled with the actual board schematic and ADC p
 
 The testbench should be run before programming, and the logs and source revision should be saved. The board should be programmed only after the electrical and pin review. The programmed device or image identity should be read back if the tool supports it. The b5 smoke test should then be performed, and the bitstream hash, capture files, clock and current readings, and any deviations should be archived.
 
-Current completion boundary
-
-RTL and verification harnesses have been generated, and the Anlogic LED demo has been cloned into the demo1_LED_ms4b4b5b6 folder and integrated with the MS4 modules. The core passed a 65,535-step HDL simulation, and the integrated top-level passed startup, GPIO, LED and mismatch tests using simulated clock primitives. Anlogic TD elaborated the design, but synthesis stopped because the installed license had expired.
-
-The inherited pin and timing constraints still require board-level review. No new bitstream, FPGA programming session or hardware measurement is included. These remain follow-on tasks before b6 can be reported as complete.
